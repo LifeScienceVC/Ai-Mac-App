@@ -7,7 +7,11 @@ export interface Agent {
   color: string
   preview: string
   screenUrl?: string
+  /** This agent's Hermes API server (gateway api_server, default port 8642). */
+  baseUrl?: string
 }
+
+export const DEFAULT_HERMES_URL = 'http://127.0.0.1:8642/v1'
 
 export const agents: Agent[] = [
   { id: 'ea', name: 'Executive Assistant', color: '#16a394', preview: 'Whenever you’re done on that…' },
