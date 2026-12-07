@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" class="dark" data-shell="portal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" as="font" type="font/ttf" href="/src/fonts/Oswald.ttf" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href="/src/fonts/MonaSans.ttf" crossorigin />
+    <title>Canvas</title>
+    <script>
+      // Pre-paint the saved theme so the first frame is not the UA white.
+      try {
+        const t = localStorage.getItem('canvas-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+        document.documentElement.classList.toggle('dark', t === 'dark')
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
