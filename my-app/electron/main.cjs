@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain } = require('electron')
+const { app, BrowserWindow, Menu, ipcMain } = require('electron')
 const path = require('node:path')
 const claude = require('./claude.cjs')
 const hermes = require('./hermes.cjs')
@@ -30,6 +30,14 @@ ipcMain.on('hermes:send', (e, { run, ...req }) => {
 })
 ipcMain.on('run:cancel', (_e, run) => { runs.get(run)?.cancel(); runs.delete(run) })
 
-app.whenReady().then(create)
+app.setName('My App')
+app.whenReady().then(() => {
+  if (process.platform === 'darwin') app.dock.setIcon(path.join(__dirname, '../build/icon.png'))
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
+    { role: 'fileMenu' }, { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }
+  ]))
+  create()
+})
 app.on('window-all-closed', () => process.platform !== 'darwin' && app.quit())
 app.on('activate', () => BrowserWindow.getAllWindows().length === 0 && create())
